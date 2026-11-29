@@ -51,7 +51,9 @@ export async function resolveStoryMilestones(): Promise<StoryMilestone[]> {
   return Promise.all(
     storyMilestones.map(async (milestone) => {
       const assets = await listPublishedByPlacement(`story.${milestone.id}`);
-      const image = assets[0] ? mediaAssetToStoryImage(assets[0]) : null;
+      const asset = assets[0];
+      if (!asset || asset.isPrivate) return milestone;
+      const image = mediaAssetToStoryImage(asset);
       if (!image) return milestone;
       return { ...milestone, image };
     }),
@@ -105,7 +107,9 @@ export async function resolveVenueLayers() {
   const layers = await Promise.all(
     venue.layers.map(async (layer) => {
       const assets = await listPublishedByPlacement(`venue.${layer.id}`);
-      const image = assets[0] ? mediaAssetToStoryImage(assets[0]) : null;
+      const asset = assets[0];
+      if (!asset || asset.isPrivate) return layer;
+      const image = mediaAssetToStoryImage(asset);
       if (!image) return layer;
       return { ...layer, src: image.src, alt: image.alt };
     }),

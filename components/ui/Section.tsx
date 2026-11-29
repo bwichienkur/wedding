@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, RevealGroup, RevealItem, RevealLine } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem, RevealLine } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 import type { HTMLAttributes, ReactNode } from "react";
 
@@ -52,7 +52,8 @@ export function Section({
           ) : null}
         </RevealGroup>
       )}
-      <Reveal>{children}</Reveal>
+      {/* Section body is not scroll-faded — keeps photos visible if in-view detection fails (iOS). */}
+      {children}
     </>
   );
 

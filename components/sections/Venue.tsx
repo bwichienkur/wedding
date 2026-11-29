@@ -4,6 +4,8 @@ import {
   InviteGoldIconLink,
   MapPinIcon,
 } from "@/components/invite/InviteGoldIconLink";
+import { FallbackImage } from "@/components/media/FallbackImage";
+import { venue as defaultVenue } from "@/data/venue";
 import { Section } from "@/components/ui/Section";
 import type { VenueInfo } from "@/data/logistics-types";
 
@@ -29,9 +31,9 @@ export function VenueSection({
     >
       {primaryLayer ? (
         <div className="invite-photo-frame mx-auto aspect-[4/3] w-full overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <FallbackImage
             src={primaryLayer.src}
+            fallbackSrc={defaultVenue.layers[0]!.src}
             alt={primaryLayer.alt}
             className="h-full w-full object-cover"
           />
