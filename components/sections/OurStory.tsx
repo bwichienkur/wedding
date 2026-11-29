@@ -1,13 +1,20 @@
 "use client";
 
+import { FallbackImage } from "@/components/media/FallbackImage";
 import { Section } from "@/components/ui/Section";
+import { storyMilestones } from "@/data/story";
 import type { StoryMilestone } from "@/data/types";
 import { cn } from "@/lib/cn";
+
+function defaultImageForMilestone(id: string): string | undefined {
+  return storyMilestones.find((m) => m.id === id)?.image?.src;
+}
 
 function CondensedMilestone({ milestone }: { milestone: StoryMilestone }) {
   const sharedPassage =
     milestone.passages.find((p) => p.perspective === "shared") ??
     milestone.passages[0];
+  const fallbackSrc = defaultImageForMilestone(milestone.id);
 
   return (
     <article
@@ -16,19 +23,35 @@ function CondensedMilestone({ milestone }: { milestone: StoryMilestone }) {
     >
       {milestone.image?.src ? (
         <div className="relative aspect-[16/10] overflow-hidden bg-[#e8dcc8]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={milestone.image.src}
-            alt={milestone.image.alt ?? ""}
-            className="h-full w-full object-cover"
-            style={
-              milestone.image.focalPoint
-                ? {
-                    objectPosition: `${milestone.image.focalPoint.x}% ${milestone.image.focalPoint.y}%`,
-                  }
-                : undefined
-            }
-          />
+          {fallbackSrc ? (
+            <FallbackImage
+              src={milestone.image.src}
+              fallbackSrc={fallbackSrc}
+              alt={milestone.image.alt ?? ""}
+              className="h-full w-full object-cover"
+              style={
+                milestone.image.focalPoint
+                  ? {
+                      objectPosition: `${milestone.image.focalPoint.x}% ${milestone.image.focalPoint.y}%`,
+                    }
+                  : undefined
+              }
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={milestone.image.src}
+              alt={milestone.image.alt ?? ""}
+              className="h-full w-full object-cover"
+              style={
+                milestone.image.focalPoint
+                  ? {
+                      objectPosition: `${milestone.image.focalPoint.x}% ${milestone.image.focalPoint.y}%`,
+                    }
+                  : undefined
+              }
+            />
+          )}
           {milestone.image.placeholder ? (
             <p className="absolute inset-x-0 bottom-0 bg-[rgb(7_14_26/0.85)] px-4 py-2 text-center text-xs text-invite-body-soft/90">
               {milestone.image.caption ?? "Photograph coming soon."}
