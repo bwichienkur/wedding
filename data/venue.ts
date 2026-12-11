@@ -16,8 +16,8 @@ export const venue: VenueInfo = {
     {
       id: "architecture",
       label: "Bella Cosa",
-      src: "/images/venue/bella-cosa.webp",
-      alt: "Watercolor illustration of Bella Cosa in Lake Wales, framed by live oaks and Spanish moss",
+      src: "/images/venue/bella-cosa-venue.webp",
+      alt: "Watercolor illustration of Bella Cosa in Lake Wales, with Spanish moss on live oaks and a stone terrace",
     },
   ],
 };
